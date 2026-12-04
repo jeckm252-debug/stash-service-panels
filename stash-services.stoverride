@@ -1,0 +1,47 @@
+name: 服务与出口 IP 检测
+desc: "折叠面板：ChatGPT 官方端点探测、Google 探针、Antigravity 官网和出口 IP。端点响应不等于客户端可用。"
+arguments-version: 1
+arguments:
+  expected_ip:
+    type: input
+    title: "预期出口 IP（可留空）"
+    description: "支持 IPv4 或 IPv6。只在本机与查询结果比较，不会发送该值。"
+    max-length: 45
+tiles:
+  - name: StashSvc-ChatGPT-Web
+    title: "ChatGPT Web · 官方探测"
+    icon: https://raw.githubusercontent.com/StashNetworks/misc/badaceebc553bcfe07fb17e33dff466c6f94ffd4/collapsed-tiles/img/chatgpt.png
+    collapsed: true
+    url: https://chatgpt.com/
+  - name: StashSvc-ChatGPT-App
+    title: "ChatGPT App · 未验登录"
+    icon: https://raw.githubusercontent.com/StashNetworks/misc/badaceebc553bcfe07fb17e33dff466c6f94ffd4/collapsed-tiles/img/chatgpt.png
+    collapsed: true
+    url: https://chatgpt.com/
+  - name: StashSvc-Google
+    title: Google
+    icon: https://www.gstatic.com/images/branding/product/1x/googleg_48dp.png
+    collapsed: true
+    url: https://www.google.com/
+  - name: StashSvc-Antigravity
+    title: "Google Antigravity · 官网"
+    icon: https://raw.githubusercontent.com/jeckm252-debug/stash-service-panels/main/icons/antigravity.png
+    collapsed: true
+    url: https://antigravity.google/
+  - name: StashSvc-Exit-IP
+    title: "静态住宅 IP · 出口校验"
+    icon: network
+    collapsed: true
+    argument: '${args.expected_ip}'
+    url: https://ippure.com/
+script-providers:
+  StashSvc-ChatGPT-Web:
+    url: https://raw.githubusercontent.com/StashNetworks/misc/badaceebc553bcfe07fb17e33dff466c6f94ffd4/collapsed-tiles/script/chatgpt-web.js
+  StashSvc-ChatGPT-App:
+    url: https://raw.githubusercontent.com/StashNetworks/misc/badaceebc553bcfe07fb17e33dff466c6f94ffd4/collapsed-tiles/script/chatgpt-app.js
+  StashSvc-Google:
+    url: https://raw.githubusercontent.com/jeckm252-debug/stash-service-panels/main/scripts/google.js
+  StashSvc-Antigravity:
+    url: https://raw.githubusercontent.com/jeckm252-debug/stash-service-panels/main/scripts/antigravity.js
+  StashSvc-Exit-IP:
+    url: https://raw.githubusercontent.com/jeckm252-debug/stash-service-panels/main/scripts/exit-ip.js
