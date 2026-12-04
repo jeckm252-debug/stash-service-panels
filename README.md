@@ -4,6 +4,8 @@
 
 ## 安装和校验
 
+已安装旧版可更新这条覆写，然后重新连接 Stash。五个 provider 均有本地启动脚本、独立缓存路径和远端更新地址；不需要先下载五个文件才能开始显示。ChatGPT 在原版尚未下载时明确显示「备用探测」，只报告端点状态和耗时，不判断客户端可用。其远端仍是 Stash 官方原版，通过官方示例使用的 jsDelivr 通道引用固定提交。
+
 1. 在 Stash「第三方服务」中使用 URL 安装本仓库的 `stash-services.stoverride` Raw 地址。也可通过 Stash 支持的远程覆写导入入口安装。
 2. 用 Stash 5.0 或更新版，在覆写参数里填写「预期出口 IP」并保存应用。不填则只显示实测值。不需要填写出口服务器、端口、用户名或密码。预期 IP 支持 IPv4/IPv6，IPv4 和 IPv6 出口不同会报告不一致。
 3. 在第三方服务界面测试当前出口；如需指定节点，长按该节点进入代理详情查看服务检测。普通请求与指定节点请求可能走不同路线。
@@ -11,7 +13,7 @@
 
 ## 如何读结果
 
-- ChatGPT Web、App 原样引用 StashNetworks 的官方 JavaScript，固定到上游提交，不复制到本仓库。两者只测试上游选定的端点和少数响应正文标志。官方脚本显示的 `Available` 不等于登录、发消息、模型或 App 可用；上游原版也不输出耗时或 HTTP 状态，且不能把其阳性结果当成 2xx 的证明。
+- ChatGPT Web、App 的远端版本原样引用 StashNetworks 的官方 JavaScript，固定到上游提交，不复制到本仓库。官方原版只测试上游选定的端点和少数响应正文标志。官方脚本显示的 `Available` 不等于登录、发消息、模型或 App 可用；上游原版也不输出耗时或 HTTP 状态，且不能把其阳性结果当成 2xx 的证明。
 - Google 检测 `https://www.google.com/generate_204`，预期 204，不测试搜索、账号和其他 Google 服务。
 - Antigravity 检测 `https://antigravity.google/`，同时要求 200 及官网标题。不测试客户端登录、模型、配额、区域资格或实际任务运行。
 - 自编三项显示从发起请求到收到回调的总耗时，不是 ICMP 延迟。遇到 DNS、TLS、超时、无效响应、HTTP 跳转、限流等会区分提示，且不会跟随跳转。
@@ -21,4 +23,4 @@
 
 - [Stash 官方折叠示例](https://github.com/StashNetworks/misc/tree/badaceebc553bcfe07fb17e33dff466c6f94ffd4/collapsed-tiles)、[面板规范](https://stash.wiki/en/script/tile)、[覆写参数](https://stash.wiki/en/configuration/override)。
 - ChatGPT 标志来自 Stash 官方示例，Google 标志来自 Google gstatic，Antigravity 图标来自其官网 favicon 并转为 PNG；商标归各权利人。
-- 重建脚本：`python3 tests/generate.py`；运行模拟 Stash 回调测试：`node tests/check.cjs`。命令行联通性验证不代表在用户 iPhone、订阅和实际节点上通过测试。
+- 重建脚本与覆写：`python3 tests/generate.py && python3 tests/build_override.py`；运行模拟 Stash 回调测试：`node tests/check.cjs`。命令行联通性验证不代表在用户 iPhone、订阅和实际节点上通过测试。

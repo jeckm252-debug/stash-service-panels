@@ -61,7 +61,7 @@
     const ip = data && normalizedIP(data.ip);
     if (!ip) return finish("未取得有效出口 IP", code, "warning");
     const input = typeof $argument === "string" ? $argument.trim() : "";
-    const preset = input === "${args.expected_ip}" ? "" : input;
+    const preset = input === ("${args." + "expected_ip}") ? "" : input;
     const expected = normalizedIP(preset);
     const country = textField(data.country, textField(data.countryCode, "国家未知", 12), 36);
     const isp = textField(data.asOrganization, "运营商未知", 44);
